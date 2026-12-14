@@ -46,7 +46,9 @@ button{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---------- shell ---------- */
-.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr}
+/* Pinned to the window's edges rather than sized with 100dvh, which an
+   installed copy on Android could keep stale after a reload. */
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:8px 12px;border-bottom:1px solid var(--line);
