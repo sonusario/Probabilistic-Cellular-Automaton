@@ -7116,7 +7116,7 @@ function applySave(doc) {
 async function saveToFile() {
   const withState = $('saveState').checked;
   if (withState && gpu.active) {
-    $('fileNote').textContent = 'Reading the field back from the GPU…';
+    $('fileNote').textContent = 'Reading the grid from the graphics card…';
     await gpuReadExact();
     releaseGPU();
   }
