@@ -50,14 +50,14 @@ button{touch-action:manipulation}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:8px 12px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,#12171f,#0d1117);
+  background:#0f141b;
 }
 .brand{min-width:0;display:flex;align-items:baseline;gap:10px}
 .brand h1{
-  margin:0;font-size:.98rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  margin:0;font-size:1rem;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.brand .tag{margin:0;color:var(--quiet);font-size:.72rem;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .tag{margin:0;color:var(--quiet);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .transport{display:flex;gap:6px;flex:0 0 auto}
 
 /* ---------- buttons ---------- */
@@ -105,14 +105,14 @@ button{touch-action:manipulation}
 .panel-grip:hover::after{background:var(--muted);height:26px}
 .panel-grip.dragging::after{background:var(--death);height:30px}
 .panel-head{display:flex;align-items:center;gap:8px;padding:8px var(--pad);border-bottom:1px solid var(--line)}
-.panel-title{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel-title{font-size:.85rem;font-weight:700;color:var(--text)}
 .grip-hint{margin-left:auto;margin-right:14px;font-size:.62rem;color:var(--quiet);white-space:nowrap}
 .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-bottom:1px solid var(--line)}
 .tab[data-tab="audio"][aria-selected="true"]{box-shadow:inset 0 -2px 0 #ff6bd0}
 .tab{font-size:.7rem;padding:8px 1px}
 .tab{
   border:1px solid transparent;background:var(--sunk);color:var(--muted);border-radius:8px;
-  padding:8px 2px;font-size:.75rem;font-weight:800;letter-spacing:.04em;cursor:pointer;
+  padding:8px 2px;font-size:.78rem;font-weight:600;cursor:pointer;
 }
 .tab[aria-selected="true"]{background:var(--btn-hi);color:#fff;border-color:var(--line-hi)}
 .tab[data-tab="draw"][aria-selected="true"]{box-shadow:inset 0 -2px 0 #5fd39a}
@@ -175,8 +175,8 @@ button{touch-action:manipulation}
 .theme[aria-pressed="true"]{border-color:var(--death);box-shadow:0 0 0 1px var(--death)}
 .theme i{display:block;height:11px}
 .theme span{
-  display:block;padding:4px 2px;font-size:.66rem;font-weight:700;
-  letter-spacing:.04em;color:#cfd8e6;
+  display:block;padding:4px 2px;font-size:.7rem;font-weight:600;
+  color:#cfd8e6;
 }
 .panel-body{
   min-height:0;overflow-y:auto;overscroll-behavior:contain;
@@ -201,21 +201,28 @@ button{touch-action:manipulation}
 .tab-panel.active{display:grid;gap:9px}
 
 /* ---------- cards ---------- */
+/* Groups are flat sections split by a rule, not boxes inside the panel. */
 .card{min-width:0;
-background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);display:grid;gap:9px}
+background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0 16px;display:grid;gap:9px}
+.tab-panel>.card:last-child{border-bottom:0}
 .title-check{
   display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;cursor:pointer;
   padding:2px 6px 2px 8px;border:1px solid var(--line-hi);border-radius:999px;background:var(--sunk);
 }
-.title-check span{font-size:.62rem;letter-spacing:.1em;color:var(--muted)}
+.title-check span{font-size:.72rem;color:var(--muted)}
 .title-check input{inline-size:15px;block-size:15px}
 .title-check:has(input:checked){border-color:var(--decay);background:#2a1550}
 .title-check:has(input:checked) span{color:#fff}
 .card-title{
   display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;
-  font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#cfd8e6;
+  font-size:.88rem;font-weight:700;color:var(--text);
 }
-.chip{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--quiet);white-space:nowrap}
+.chip{font-size:.75rem;font-weight:500;color:var(--quiet);white-space:nowrap}
+.card.advanced>summary{cursor:pointer;list-style:none;justify-content:flex-start}
+.card.advanced>summary::-webkit-details-marker{display:none}
+.card.advanced>summary::before{content:"";width:0;height:0;border:5px solid transparent;border-left-color:var(--muted);margin:0 2px 0 0;transform-origin:25% 50%}
+.card.advanced[open]>summary::before{transform:rotate(90deg)}
+.card-sub{display:flex;gap:8px;align-items:baseline;margin:0;font-size:.8rem;font-weight:650;color:#d3dbe7}
 .help{margin:0;color:var(--muted);font-size:.74rem;line-height:1.4}
 .help.warn{color:var(--death)}
 .keys{min-width:0;overflow-wrap:anywhere;
@@ -410,21 +417,15 @@ input:disabled{opacity:.4;cursor:not-allowed}
 .coords b{color:var(--decay);font-weight:700}
 .coords u{text-decoration:none;color:#fff;font-weight:700}
 .pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-  font-family:var(--mono);font-size:.63rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  padding:4px 9px;border-radius:999px;border:1px solid var(--line-hi);background:var(--sunk);color:var(--quiet);
-}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
-.pill.off{opacity:.45}
-.pill.is-det{color:#5fd39a}
-.pill.is-sto{color:var(--death)}
-.pill.is-gpu{color:var(--birth)}
-.pill.is-warn{color:var(--decay)}
+/* Status reads as plain text; a cycle shows only once one is found. */
+.pills{gap:14px}
+.pill{white-space:nowrap;font-size:.8rem;color:var(--muted)}
+.pill.off{display:none}
+.pill.is-det#cyclePill{color:#5fd39a}
 .stagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .stats{display:flex;gap:14px;font-family:var(--mono);font-size:.74rem}
 .stat{display:grid;gap:1px}
-.stat b{font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--quiet)}
+.stat b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.72rem;font-weight:500;color:var(--quiet)}
 .stat span{font-variant-numeric:tabular-nums;color:#e7eefa}
 .stat.off span{color:var(--quiet)}
 .stat.decay b{color:var(--decay)}
@@ -509,7 +510,6 @@ input:disabled{opacity:.4;cursor:not-allowed}
              aria-label="Resize controls panel" title="Drag to resize · double-click to reset"></div>
         <button class="icon-btn" id="panelClose" type="button" title="Hide controls" aria-label="Hide controls">☰</button>
         <span class="panel-title">Controls</span>
-        <span class="grip-hint">drag edge to resize</span>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Control groups">
@@ -553,16 +553,17 @@ input:disabled{opacity:.4;cursor:not-allowed}
             <p class="help">Fill and Clear both reset the generation count and all depletion, and neither changes whether the simulation is running.</p>
           </div>
 
-          <div class="card">
-            <h2 class="card-title">Engine <span class="chip" id="engineChip">CPU</span></h2>
-            <div class="seg three" role="tablist" aria-label="Compute backend">
+          <details class="card advanced">
+            <summary class="card-title">Advanced</summary>
+            <h3 class="card-sub">Use the graphics card <span class="chip" id="engineChip">no</span></h3>
+            <div class="seg three" role="tablist" aria-label="Use the graphics card">
               <button role="tab" type="button" data-engine="auto" aria-selected="true">Auto</button>
-              <button role="tab" type="button" data-engine="cpu" aria-selected="false">CPU</button>
-              <button role="tab" type="button" data-engine="gpu" aria-selected="false">GPU</button>
+              <button role="tab" type="button" data-engine="cpu" aria-selected="false">Never</button>
+              <button role="tab" type="button" data-engine="gpu" aria-selected="false">Always</button>
             </div>
-            <p class="help" id="engineHelp">Looking for WebGPU…</p>
-            <button class="btn full hidden" id="gpuRetry" type="button">Retry GPU</button>
-          </div>
+            <p class="help" id="engineHelp">Checking whether the graphics card can help…</p>
+            <button class="btn full hidden" id="gpuRetry" type="button">Try the graphics card again</button>
+          </details>
 
           <div class="card">
             <h2 class="card-title">File</h2>
@@ -575,7 +576,7 @@ input:disabled{opacity:.4;cursor:not-allowed}
               <button class="btn" id="loadBtn" type="button">Load…</button>
             </div>
             <input id="loadInput" type="file" accept="application/json,.json" class="hidden">
-            <p class="help" id="fileNote">Settings save as readable JSON; the grid is run-length packed alongside them. Each section carries its own version, so newer files stay loadable as features are added.</p>
+            <p class="help" id="fileNote">Saves your settings, and the grid if ticked, to a file you can load later. Files saved by older versions still load.</p>
           </div>
 
           <div class="card">
@@ -1180,15 +1181,15 @@ input:disabled{opacity:.4;cursor:not-allowed}
       </div>
       <div class="stagebar">
         <div class="stats" aria-live="off">
-          <div class="stat"><b>Gen</b><span id="genStat">0</span></div>
-          <div class="stat"><b>Live</b><span id="liveStat">0</span></div>
+          <div class="stat"><b>Generation</b><span id="genStat">0</span></div>
+          <div class="stat"><b>Alive</b><span id="liveStat">0</span></div>
           <div class="stat decay off" id="spentStat"><b>Spent</b><span id="spentVal">—</span></div>
           <div class="stat"><b>Grid</b><span id="sizeStat">70×50</span></div>
         </div>
         <div class="pills">
           <span class="pill is-det" id="detPill" title="">Deterministic</span>
           <span class="pill off" id="cyclePill" title="Cycle detection">No cycle</span>
-          <span class="pill" id="enginePill" title="">CPU</span>
+          <span class="pill hidden" id="enginePill" title="">CPU</span>
         </div>
         <div class="viewtools">
           <button class="btn icon-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
@@ -3805,16 +3806,16 @@ function refreshEngineUI() {
   const on = gpu.active;
   pill.textContent = on ? 'GPU' : 'CPU';
   pill.classList.toggle('is-gpu', on);
-  chip.textContent = on ? 'WebGPU' : 'CPU';
+  chip.textContent = on ? 'in use' : 'not in use';
   let text;
-  if (on) text = 'Running the step and shade passes as WebGPU compute shaders'
-    + (gpu.note ? ' on ' + gpu.note : '') + '. Editing still happens on the CPU and is uploaded.';
-  else if (gpu.ready) text = 'WebGPU is available. Pick GPU or Auto to use the compute shaders.';
-  else if (state.backend === 'gpu' && gpu.error) text = 'GPU unavailable, staying on the CPU: ' + gpu.error + '.';
-  else if (gpu.error) text = 'CPU only: ' + gpu.error + '. Everything still works, just single-threaded.';
-  else text = 'Looking for WebGPU…';
-  if (on && gpu.retries) text += ' Recovered from ' + gpu.retries + ' error' + (gpu.retries === 1 ? '' : 's') + '.';
+  if (on) text = 'The graphics card' + (gpu.note ? ' (' + gpu.note + ')' : '') + ' runs each generation, which is much faster on large grids.';
+  else if (gpu.ready) text = 'Your graphics card can run the simulation. Pick Auto or Always to use it.';
+  else if (state.backend === 'gpu' && gpu.error) text = "The graphics card isn't available here, so the simulation runs without it. Everything still works.";
+  else if (gpu.error) text = "This browser doesn't offer the graphics card, so the simulation runs without it. Everything still works.";
+  else text = 'Checking whether the graphics card can help…';
+  if (on && gpu.retries) text += ' It recovered from ' + gpu.retries + ' error' + (gpu.retries === 1 ? '' : 's') + '.';
   help.textContent = text;
+  help.title = gpu.error ? String(gpu.error) : '';
   pill.title = text;
   pill.classList.toggle('is-warn', !on && !!gpu.error && gpu.supported);
   $('gpuRetry').classList.toggle('hidden', on || !gpu.supported || !gpu.error);
@@ -8311,8 +8312,8 @@ init();
           const m = o.buildRe.exec(await res.text());
           if (m) { name = m[1]; newer = newer || m[1] !== o.build; }
         } else if (live && mine && live - mine > 1000) newer = true;
-        if (newer) { say((name ? `Build ${name}` : 'A newer version') + ' is ready. Reload to start using it.'); offer(true); }
-        else { say('Up to date' + (o.build ? ` · build ${o.build}` : live ? ` · published ${day(live)}` : '') + '.'); offer(false); }
+        if (newer) { say((name ? `Version ${name}` : 'A newer version') + ' is ready. Reload to start using it.'); offer(true); }
+        else { say('Up to date' + (o.build ? ` · version ${o.build}` : live ? ` · published ${day(live)}` : '') + '.'); offer(false); }
       } catch (e) {
         say("Couldn't reach the site. Try again when online.");
       }
